@@ -21,15 +21,6 @@ O app permite que o usuário:
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
-
-- React Native
-- React Navigation
-- JavaScript
-- Expo (caso esteja usando)
-
----
-
 ## 📱 Funcionalidades
 
 - Tela de Splash
