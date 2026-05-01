@@ -1,42 +1,53 @@
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { COLORS, SIZES, SHADOW } from "../styles/theme";
+import { View, Text, ScrollView } from "react-native";
+import { COLORS } from "../styles/theme";
+import { getReservations } from "../data/reservationsStore";
 
 export default function Reservations() {
+  const reservations = getReservations();
+
   return (
-    <View style={{ flex: 1, padding: SIZES.padding, backgroundColor: COLORS.white }}>
-      
-      <View style={{
-        backgroundColor: "#fff",
-        padding: 15,
-        borderRadius: 20,
-        marginBottom: 15,
-        ...SHADOW
-      }}>
-        <Text style={{ fontWeight: "600" }}>Consulta Dr. João</Text>
-        <Text style={{ color: COLORS.dark }}>10/02/2024 - 09:00</Text>
+    <ScrollView
+      style={{
+        flex: 1,
+        backgroundColor: "#f7f7f7",
+        padding: 20,
+      }}
+    >
+      {/* SE NÃO TIVER RESERVAS */}
+      {reservations.length === 0 && (
+        <Text style={{ textAlign: "center", color: "#999", marginTop: 20 }}>
+          Nenhuma reserva encontrada
+        </Text>
+      )}
 
-        <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10 }}>
-          
-          <TouchableOpacity style={{
-            backgroundColor: COLORS.primary,
-            padding: 8,
-            borderRadius: 10
-          }}>
-            <Text style={{ color: "#fff" }}>Reagendar</Text>
-          </TouchableOpacity>
+      {/* LISTA DE RESERVAS */}
+      {reservations.map((item, index) => (
+        <View
+          key={index}
+          style={{
+            backgroundColor: "#fff",
+            padding: 15,
+            borderRadius: 20,
+            marginBottom: 15,
+          }}
+        >
+          {/* SERVIÇO */}
+          <Text style={{ fontWeight: "600", fontSize: 14 }}>
+            {item.service}
+          </Text>
 
-          <TouchableOpacity style={{
-            backgroundColor: "#ff6b6b",
-            padding: 8,
-            borderRadius: 10
-          }}>
-            <Text style={{ color: "#fff" }}>Cancelar</Text>
-          </TouchableOpacity>
+          {/* CLÍNICA */}
+          <Text style={{ fontSize: 12, color: "#999", marginTop: 2 }}>
+            {item.clinic}
+          </Text>
 
+          {/* DATA E HORA */}
+          <Text style={{ fontSize: 12, color: COLORS.dark, marginTop: 5 }}>
+            {item.date} às {item.time}
+          </Text>
         </View>
-      </View>
-
-    </View>
+      ))}
+    </ScrollView>
   );
 }

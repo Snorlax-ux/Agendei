@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, ScrollView } from "react-native";
 import { Calendar } from "react-native-calendars";
 import styles from "../styles/bookingStyles";
 import { COLORS } from "../styles/theme";
+import { addReservation } from "../data/reservationsStore";
 
 export default function Booking({ route, navigation }) {
   const service = route?.params?.service;
@@ -59,12 +60,32 @@ export default function Booking({ route, navigation }) {
         ))}
       </View>
 
-      <TouchableOpacity
-        style={styles.button}
-        onPress={() => navigation.navigate("Reservations")}
-      >
-        <Text style={{ color: "#fff" }}>Confirmar</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+    style={styles.button}
+    onPress={() => {
+      if (!date || !time) {
+        alert("Selecione data e horário");
+        return;
+      }
+
+      addReservation({
+        service: service.name,
+        clinic: clinic.name,
+        date,
+        time,
+      });
+
+      // 🔥 VOLTA PRA TELA DE RESERVAS CORRETAMENTE
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Main", params: { screen: "Reservations" } }],
+      });
+    }}
+  >
+    <Text style={{ color: "#fff", textAlign: "center" }}>
+      Confirmar reserva
+    </Text>
+  </TouchableOpacity>
     </ScrollView>
   );
 }

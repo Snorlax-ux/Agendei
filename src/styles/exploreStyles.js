@@ -21,7 +21,9 @@ export default StyleSheet.create({
     borderRadius: 20,
     padding: 15,
     marginBottom: 12,
-  },
+    flexDirection: "row",
+    alignItems: "center",
+},
 
   title: { 
     fontSize: 14,
@@ -45,4 +47,13 @@ export default StyleSheet.create({
     height: 14,
     marginRight: 6,
   },
+
+  image: {
+  width: 50,
+  height: 50,
+  borderRadius: 10,
+  marginRight: 10,
+},
+
 });
+

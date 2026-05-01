@@ -1,18 +1,108 @@
-import React from "react";
-import { View, TextInput, TouchableOpacity, Text } from "react-native";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  Image,
+} from "react-native";
 import { COLORS } from "../styles/theme";
 
 export default function Login({ navigation }) {
-  return (
-    <View style={{ flex: 1, justifyContent: "center", padding: 20 }}>
-      <TextInput placeholder="Email" style={{ backgroundColor: "#eee", padding: 12, borderRadius: 10, marginBottom: 10 }} />
-      <TextInput placeholder="Senha" secureTextEntry style={{ backgroundColor: "#eee", padding: 12, borderRadius: 10 }} />
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-      <TouchableOpacity
-        style={{ backgroundColor: COLORS.primary, padding: 15, borderRadius: 10, marginTop: 10 }}
-        onPress={() => navigation.replace("Main")}
+  const handleLogin = () => {
+    // validação simples (pode melhorar depois)
+    if (!email || !password) {
+      alert("Preencha email e senha");
+      return;
+    }
+
+    navigation.replace("Main");
+  };
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: COLORS.white,
+        justifyContent: "center",
+        padding: 20,
+      }}
+    >
+      {/* LOGO */}
+      <Image
+        source={require("../../assets/img/logo4.png")}
+        style={{
+          width: 200,
+          height: 200,
+          alignSelf: "center",
+          marginBottom: 30,
+          resizeMode: "contain",
+        }}
+      />
+
+      {/* TÍTULO */}
+      <Text
+        style={{
+          fontSize: 18,
+          fontWeight: "600",
+          textAlign: "center",
+          marginBottom: 20,
+          color: COLORS.primary,
+        }}
       >
-        <Text style={{ color: "#fff", textAlign: "center" }}>Acessar</Text>
+        Bem-vindo
+      </Text>
+
+      {/* INPUT EMAIL */}
+      <TextInput
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        style={{
+          backgroundColor: "#f2f2f2",
+          padding: 12,
+          borderRadius: 12,
+          marginBottom: 10,
+          fontSize: 12,
+        }}
+      />
+
+      {/* INPUT SENHA */}
+      <TextInput
+        placeholder="Senha"
+        secureTextEntry
+        value={password}
+        onChangeText={setPassword}
+        style={{
+          backgroundColor: "#f2f2f2",
+          padding: 12,
+          borderRadius: 12,
+          marginBottom: 20,
+          fontSize: 12,
+        }}
+      />
+
+      {/* BOTÃO */}
+      <TouchableOpacity
+        onPress={handleLogin}
+        style={{
+          backgroundColor: COLORS.primary,
+          padding: 15,
+          borderRadius: 20,
+        }}
+      >
+        <Text
+          style={{
+            color: "#fff",
+            textAlign: "center",
+            fontWeight: "600",
+          }}
+        >
+          Entrar
+        </Text>
       </TouchableOpacity>
     </View>
   );
